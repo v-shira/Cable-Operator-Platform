@@ -14,7 +14,7 @@
 }
 
 .text-small {
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .bg-light-blue {
@@ -33,7 +33,7 @@
 }
 
 .active-text {
-  color: #0a84da!important;
+  color: #0a84da !important;
   font-weight: bold;
   text-decoration: underline;
 }
@@ -308,8 +308,8 @@ div.dt-container.dt-empty-footer tbody > tr:last-child > * {
   height: 100vh;
   background-color: #0a84da;
   display: flex;
-  background-image: url('../Image/login-bg.png');
-   position: relative;
+  background-image: url("../Image/login-bg.png");
+  position: relative;
   justify-content: center;
   align-items: center;
   background-repeat: no-repeat;
@@ -318,7 +318,7 @@ div.dt-container.dt-empty-footer tbody > tr:last-child > * {
   border-top-left-radius: 24px;
 }
 
-.login-title h2{
+.login-title h2 {
   font-size: 3rem;
 }
 
@@ -329,7 +329,6 @@ div.dt-container.dt-empty-footer tbody > tr:last-child > * {
   justify-content: center;
   align-items: center;
 }
-
 
 /****Payment Success Page*****/
 
@@ -463,7 +462,6 @@ div.dt-container.dt-empty-footer tbody > tr:last-child > * {
     font-size: 15px;
   }
 
-
   .logo-font {
     font-size: 16px;
   }
@@ -481,25 +479,24 @@ div.dt-container.dt-empty-footer tbody > tr:last-child > * {
   }
 }
 
-@media(max-width:767px){
- .login-banner-section {
-   height: auto;
- }
+@media (max-width: 767px) {
+  .login-banner-section {
+    height: auto;
+  }
 
- .login-mobile{
-  display: none;
- }
+  .login-mobile {
+    display: none;
+  }
 
- .login-title h2 {
+  .login-title h2 {
     font-size: 1.5rem;
     padding: 16px;
-}
+  }
 
-
-.login-right-section {
+  .login-right-section {
     padding: 32px;
- }
- .filter-date-section {
+  }
+  .filter-date-section {
     width: 100%;
   }
 }
