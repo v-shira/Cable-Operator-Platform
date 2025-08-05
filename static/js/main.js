@@ -114,6 +114,12 @@ document.addEventListener("DOMContentLoaded", function () {
     lengthChange: false,
   });
 
+   new DataTable("#CustomerManagement", {
+     responsive: true,
+     searching: false,
+     lengthChange: false,
+   });
+
   new DataTable("#RecentPaymentTable", {
     responsive: true,
     searching: false,

@@ -282,10 +282,9 @@
                             <td><span class="text-blue">{{ plan.description }}</span></td>
                             <td>
                                 {% if plan.status == 'active' %}
-                                <button type="button" class="btn btn-success" data-bs-toggle="modal"
-                                    data-bs-target="#DeactivateModal{{ plan.id }}">Active</button>
+                              <span class="active-badge"><i class="fa-solid fa-check"></i> Active</span>
                                 {% else %}
-                                <span class="btn btn-danger">Inactive</span>
+                                <span class="pending-badge"><i class="fa-solid fa-ban"></i> Inactive</span>
                                 {% endif %}
                             </td>
 

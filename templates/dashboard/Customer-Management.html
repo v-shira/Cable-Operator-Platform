@@ -17,7 +17,7 @@
         <div class="card border-0 p-4">
             <h5 class="text-gray mb-3">Customer Lists</h5>
             <!--Filter Section-->
-            <div class="filter-section d-flex justify-content-between">
+            <div class="filter-section d-flex justify-content-between align-items-baseline flex-wrap">
                 <form method="get" class="search-filter">
                     <input type="text" name="search" placeholder="Search Customers By Name, ID or Phone"
                         class="form-control search-box" value="{{ search|default:'' }}" />
@@ -31,22 +31,26 @@
                         </a>
                     </div>
 
+
+
                     <div class="d-flex gap-2 align-items-center">
                         <i class="fa-solid fa-filter text-gray"></i>
                         <form method="get" class="d-inline">
                             <select name="plan" class="form-select bg-light-blue" onchange="this.form.submit()">
                                 <option value="">Choose Plan</option>
-                                <option value="base" {% if plan == "base" %}selected{% endif %}>Base Plan</option>
-                                <option value="add_on" {% if plan == "add_on" %}selected{% endif %}>Add-On Plan
+                                <option value="base" {% if plan == 'base' %}selected{% endif %}>Base Plan</option>
+                                <option value="add_on" {% if plan == 'add_on' %}selected{% endif %}>Add-On Plan
                                 </option>
                             </select>
                         </form>
                     </div>
+
+
                     <form method="get" class="d-inline">
                         <select name="status" class="form-select bg-light-blue" onchange="this.form.submit()">
                             <option value="">Choose Status</option>
-                            <option value="active" {% if status == "active" %}selected{% endif %}>Active</option>
-                            <option value="inactive" {% if status == "inactive" %}selected{% endif %}>Inactive
+                            <option value="active" {% if status == "active" %} selected{% endif %}>Active</option>
+                            <option value="inactive" {% if status == "inactive" %} selected{% endif %}>Inactive
                             </option>
                         </select>
                     </form>
@@ -153,7 +157,7 @@
                                     </div>
 
                                 </div>
-                                <div class="d-flex justify-content-between gap-3">
+                                <div class="d-flex justify-content-end gap-3 mt-4">
                                     <div>
                                         <a href="{% url 'dashboard:customer_list' %}"
                                             class="btn btn-secondary">Cancel</a>
@@ -298,7 +302,6 @@
 
             <!--DeactivateModal-->
             <div class="modal fade" id="DeactivateModal" tabindex="-1" aria-hidden="true">
-                >>>>>>> 9697285fb562073defb70b15ede72a36603f171c
                 <div class="modal-dialog modal-md modal-dialog-centered">
                     <div class="modal-content text-center p-3">
                         <div class="d-flex justify-content-center">
@@ -327,7 +330,7 @@
 
             <!--Table Section-->
             <div class="table-responsive mt-3">
-                <table id="myTable" class="display table table-bordered table-striped text-center align-middle">
+                <table id="myTable" class="display table-bordered">
                     <thead>
                         <tr>
                             <th>Customer ID</th>
@@ -355,15 +358,15 @@
                             </td>
                             <td>
                                 {% if customer.status == "active" %}
-                                <button class="btn btn-success">Active</button>
+                                <span class="active-badge"><i class="fa-solid fa-check"></i> Active</span>
                                 {% else %}
-                                <button class="btn btn-danger">Inactive</button>
+                                <span class="pending-badge"><i class="fa-solid fa-ban"></i> Inactive</span>
                                 {% endif %}
                             </td>
                             <td><span class="text-red">₹{{ customer.due_amount }}</span></td>
                             <td>{{ customer.last_payment }}</td>
                             <td>
-                                <div class="d-flex justify-content-between">
+                                <div class="d-flex justify-content-between align-items-center">
                                     <a href="{% url 'dashboard:customer_detail' customer.id %}" class="text-gray">
                                         <i class="fa-regular fa-eye text-gray"></i>
                                     </a>
